@@ -1,0 +1,57 @@
+/* Parallax effect for hero image */
+.parallax {
+    transition: transform 0.3s ease-out;
+}
+
+.hero:hover .parallax {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Service card hover animation */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y),
+        rgba(110, 72, 170, 0.1),
+        transparent 40%
+    );
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* Fade-in animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.service-card, .booking-form {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Gradient animation for buttons */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.cta-button a, .hero-button, .paystack-button {
+    background-size: 200% auto;
+    animation: gradientShift 3s ease infinite;
+}

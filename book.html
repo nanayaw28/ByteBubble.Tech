@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tech Support | ByteBubble</title>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        :root {
+            --primary: #4a6cf7;
+            --secondary: #6e48aa;
+            --light: #f8f9ff;
+            --dark: #2d3748;
+            --border: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 108, 247, 0.3);
+        }
+        
+        .service-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Book Tech Support</h1>
+        <p style="text-align: center; margin-bottom: 30px;">Fill the form below to schedule your service</p>
+        
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="service">Service Type</label>
+                <select id="service" required>
+                    <option value="">Select a service</option>
+                    <option value="virus">virus removal - 900</option>
+                    <option value="software">Software Troubleshooting - 300</option>
+                    <option value="data">Data Recovery - 350</option>
+                    <option value="remote">Remote Support - 350</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="issue">Describe Your Issue</label>
+                <textarea id="issue" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" required>
+            </div>
+            
+            <div class="service-price" id="priceDisplay">Select a service to see price</div>
+            
+            <button type="button" id="payButton">Proceed to Payment</button>
+        </form>
+    </div>
+
+    <script>
+        // Update price display when service changes
+        document.getElementById('service').addEventListener('change', function() {
+            const prices = {
+                'virus': '150000',
+                'software': '25000',
+                'data': '25000',
+                'system': '30000',
+                'remote': '35000'
+            };
+            
+            const selectedService = this.value;
+            const priceDisplay = document.getElementById('priceDisplay');
+            
+            if (selectedService) {
+                priceDisplay.textContent = 'Price: {prices[selectedService]}';
+            } else {
+                priceDisplay.textContent = 'Select a service to see price';
+            }
+        });
+
+        // Paystack integration
+        document.getElementById('payButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const issue = document.getElementById('issue').value;
+            const date = document.getElementById('date').value;
+            
+            if (!name || !email || !phone || !service || !issue || !date) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            const prices = {
+                'virus':90000, // Paystack uses amounts in pesewas (1000 = 1500000 cedis)
+                'software': 30000,
+                'data': 35000,
+                'system': 30000,
+                'remote': 35000
+            };
+            
+            const amount = prices[service];
+            const ref = 'BB-' + Math.floor(Math.random() * 1000000000 + 1);
+            
+            const handler = PaystackPop.setup({
+                key: 'pk_live_da0e6a6f0b74f54da0445eb336ee7d3bedae61e9', // Replace with your Paystack public key
+                email: email,
+                amount: amount,
+                currency: 'GHS',
+                ref: ref,
+                firstname: name.split(' ')[0],
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Phone",
+                            variable_name: "phone",
+                            value: phone
+                        },
+                        {
+                            display_name: "Service",
+                            variable_name: "service",
+                            value: service
+                        },
+                        {
+                            display_name: "Issue",
+                            variable_name: "issue",
+                            value: issue
+                        },
+                        {
+                            display_name: "Preferred Date",
+                            variable_name: "date",
+                            value: date
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    // On successful payment
+                    alert('Payment complete! Reference: ' + response.reference);
+                    // Here you would typically send the booking data to your server
+                    sendBookingToServer(name, email, phone, service, issue, date, response.reference);
+                },
+                onClose: function() {
+                    // When user closes payment modal
+                    alert('Payment window closed');
+                }
+            });
+            
+            handler.openIframe();
+        });
+
+        // Function to send booking data to your backend
+        function sendBookingToServer(name, email, phone, service, issue, date, reference) {
+            // In a real implementation, you would send this to your backend
+            console.log('Booking details:', {
+                name, email, phone, service, issue, date, reference
+            });
+            
+            // Example fetch request (uncomment when you have a backend endpoint)
+            /*
+            fetch('/api/bookings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name, email, phone, service, issue, date, reference
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Booking saved:', data);
+                // Redirect to success page
+                window.location.href = '/booking-success.html';
+            })
+            .catch(error => {
+                console.error('Error saving booking:', error);
+            });
+            */
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | ByteBubble Tech Support</title>
+    <link rel="stylesheet" href="service.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+    /* Reset and Base Styles */
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #7c3aed;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --gray: #94a3b8;
+        --success: #10b981;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        background-color: var(--light);
+        color: var(--dark);
+        overflow-x: hidden;
+        position: relative;
+    }
+    
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+    
+    ul {
+        list-style: none;
+    }
+    
+    button, input, textarea, select {
+        font-family: inherit;
+        border: none;
+        outline: none;
+    }
+    
+    button {
+        cursor: pointer;
+    }
+    
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+    }
+    
+    .logo img {
+        height: 40px;
+    }
+    
+    .nav-links {
+        display: flex;
+        gap: 30px;
+    }
+    
+    .nav-links li a {
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+    }
+    
+    .nav-links li a:hover {
+        color: var(--primary);
+    }
+    
+    .nav-links li a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: width 0.3s;
+    }
+    
+    .nav-links li a:hover::after {
+        width: 100%;
+    }
+    
+    .cta-button a {
+        background-color: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: background-color 0.3s;
+    }
+    
+    .cta-button a:hover {
+        background-color: var(--primary-dark);
+    }
+    
+    .hamburger {
+        display: none;
+        cursor: pointer;
+    }
+    
+    .hamburger .line {
+        width: 25px;
+        height: 2px;
+        background-color: var(--dark);
+        margin: 5px 0;
+        transition: all 0.3s;
+    }
+    
+    /* Hero Section */
+    .hero {
+        padding: 150px 0 100px;
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-content {
+        flex: 1;
+        z-index: 2;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+        color: var(--gray);
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+    
+    .hero-button {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+    
+    .hero-button:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+    
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(16, 26, 48, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(37, 99, 235, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        }
+    }
+    
+    .hero-image {
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero-image img {
+        border-radius: 10px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        transform-style: preserve-3d;
+    }
+    
+    /* Services Section */
+    .services {
+        padding: 100px 0;
+        background-color: white;
+    }
+    
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        position: relative;
+    }
+    
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        border-radius: 2px;
+    }
+    
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .service-card {
+        background-color: rgb(207, 200, 200);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-image {
+        height: 200px;
+        overflow: hidden;
+    }
+    
+    .service-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+    
+    .service-card:hover .service-image img {
+        transform: scale(1.1);
+    }
+    
+    .service-card h3 {
+        padding: 20px 20px 10px;
+        font-size: 1.3rem;
+    }
+    
+    .service-card p {
+        padding: 0 20px 15px;
+        color: var(--gray);
+    }
+    
+    .learn-more {
+        display: inline-block;
+        padding: 0 20px 20px;
+        color: var(--primary);
+        font-weight: 600;
+        transition: transform 0.3s;
+    }
+    
+    .service-card:hover .learn-more {
+        transform: translateX(5px);
+    }
+</style>
+<body>
+    <div class="cursor-follower"></div>
+    
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.svg" alt="ByteBubble">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="cta-button"><a href="book-now.html">Book Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="services-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Our <span class="gradient-text">Tech Support</span> Services</h1>
+            <p class="hero-subtitle">Comprehensive solutions for all your technology needs</p>
+        </div>
+    </section>
+
+    <section class="services-main">
+        <div class="services-container">
+            <!-- Hardware Services -->
+            <div class="service-category">
+                <div class="category-header">
+                    <i class="fas fa-tools"></i>
+                    <h2>Hardware Services</h2>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Laptop Repairs</h3>
+                        <ul class="service-features">
+                            <li>Screen replacements</li>
+                            <li>Keyboard repairs</li>
+                            <li>Battery replacements</li>
+                            <li>Motherboard diagnostics</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3>Desktop Repairs</h3>
+                        <ul class="service-features">
+                            <li>Power supply replacements</li>
+                            <li>Hardware upgrades</li>
+                            <li>Component diagnostics</li>
+                            <li>Cooling system maintenance</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Device Repairs</h3>
+                        <ul class="service-features">
+                            <li>Screen replacements</li>
+                            <li>Battery replacements</li>
+                            <li>Water damage recovery</li>
+                            <li>Software troubleshooting</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Software Services -->
+            <div class="service-category">
+                <div class="category-header">
+                    <i class="fas fa-code"></i>
+                    <h2>Software Services</h2>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3>Virus Removal</h3>
+                        <ul class="service-features">
+                            <li>Malware detection</li>
+                            <li>Virus removal</li>
+                            <li>System disinfection</li>
+                            <li>Prevention strategies</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Data Recovery</h3>
+                        <ul class="service-features">
+                            <li>Deleted file recovery</li>
+                            <li>Corrupted drive repair</li>
+                            <li>Backup solutions</li>
+                            <li>Data migration</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3>System Optimization</h3>
+                        <ul class="service-features">
+                            <li>Startup optimization</li>
+                            <li>Disk cleanup</li>
+                            <li>Software updates</li>
+                            <li>Performance tuning</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Services -->
+            <div class="service-category">
+                <div class="category-header">
+                    <i class="fas fa-network-wired"></i>
+                    <h2>Network Services</h2>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Wi-Fi Setup</h3>
+                        <ul class="service-features">
+                            <li>Router configuration</li>
+                            <li>Network security</li>
+                            <li>Range extension</li>
+                            <li>Troubleshooting</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Business Networking</h3>
+                        <ul class="service-features">
+                            <li>Office network setup</li>
+                            <li>Shared drives</li>
+                            <li>Printer sharing</li>
+                            <li>Security protocols</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Network Security</h3>
+                        <ul class="service-features">
+                            <li>Firewall setup</li>
+                            <li>VPN configuration</li>
+                            <li>Intrusion prevention</li>
+                            <li>Security audits</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialized Services -->
+            <div class="service-category">
+                <div class="category-header">
+                    <i class="fas fa-star"></i>
+                    <h2>Specialized Services</h2>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Smart Home Setup</h3>
+                        <ul class="service-features">
+                            <li>Smart device installation</li>
+                            <li>Home automation</li>
+                            <li>Voice assistant setup</li>
+                            <li>Security systems</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Gaming PC Optimization</h3>
+                        <ul class="service-features">
+                            <li>Hardware upgrades</li>
+                            <li>Performance tuning</li>
+                            <li>Cooling solutions</li>
+                            <li>Streaming setup</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Remote Support</h3>
+                        <ul class="service-features">
+                            <li>Online troubleshooting</li>
+                            <li>Software installation</li>
+                            <li>System diagnostics</li>
+                            <li>24/7 availability</li>
+                        </ul>
+                        <a href="book.html" class="service-button">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-cta">
+        <div class="cta-content">
+            <h2>Not Sure What You Need?</h2>
+            <p>Our tech experts can assess your situation and recommend the perfect solution.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="cta-button secondary">Contact Us</a>
+                <a href="book.html" class="cta-button primary">Book a Diagnostic</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Widget (same as index.html) -->
+    <div class="chatbot-widget">
+        <!-- Chatbot content from index.html -->
+    </div>
+    <button class="chatbot-trigger">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/logo.svg" alt="ByteBubble">
+                <p>Your trusted tech support partner</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services.html#hardware">Hardware Repairs</a></li>
+                        <li><a href="services.html#software">Software Solutions</a></li>
+                        <li><a href="services.html#network">Network Services</a></li>
+                        <li><a href="services.html#specialized">Specialized Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="support.html">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 ByteBubble Tech Support. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
